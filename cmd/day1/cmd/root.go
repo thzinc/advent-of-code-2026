@@ -12,7 +12,7 @@ import (
 )
 
 var RootCmd = &cobra.Command{
-	Short: "Identifies the three most common IDs in the input file's list",
+	Short: "Identifies the three most and least common part numbers in the input file's list",
 	RunE: func(cmd *cobra.Command, args []string) error {
 		inputPath := cmd.Flag("input").Value.String()
 
@@ -57,8 +57,15 @@ var RootCmd = &cobra.Command{
 
 		log.Printf("Top three part numbers: %d, %d, %d", a, b, c)
 
-		mult := a * b * c
-		log.Printf("Multiplied together: %d", mult)
+		log.Printf("Multiplied together: %d", a*b*c)
+
+		x := tuples[len(tuples)-3].PartNumber
+		y := tuples[len(tuples)-2].PartNumber
+		z := tuples[len(tuples)-1].PartNumber
+
+		log.Printf("Bottom three part numbers: %d, %d, %d", x, y, z)
+
+		log.Printf("Multiplied together: %d", x*y*z)
 
 		return nil
 	},
